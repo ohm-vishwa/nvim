@@ -2,6 +2,9 @@ require("config.lazy")
 require("config.statusline")
 
 -- --------------------------------- Options ------------------------------------
+local set = vim.opt
+set.number = true
+set.relativenumber = false
 vim.opt.shiftwidth = 4
 vim.opt.clipboard = "unnamedplus"
 -- ------------------------------------------------------------------------------
