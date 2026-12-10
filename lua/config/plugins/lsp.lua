@@ -1,0 +1,27 @@
+return {
+  {
+    "neovim/nvim-lspconfig",
+    dependencies = {
+      "saghen/blink.cmp",
+      { "folke/lazydev.nvim", ft = "lua",
+        opts = { library = { { path = "${3rd}/luv/library", words = { "vim%.uv" } } } } },
+    },
+    config = function()
+      vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
+      vim.lsp.enable({ "lua_ls" })
+
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          local c = vim.lsp.get_client_by_id(args.data.client_id)
+          if not c or vim.bo[args.buf].filetype ~= "lua" then return end
+          local group = vim.api.nvim_create_augroup("lua-format-" .. args.buf, { clear = true })
+          vim.api.nvim_create_autocmd("BufWritePre", {
+            group = group,
+            buffer = args.buf,
+            callback = function() vim.lsp.buf.format({ bufnr = args.buf, id = c.id }) end,
+          })
+        end,
+      })
+    end,
+  },
+}
