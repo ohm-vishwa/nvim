@@ -104,3 +104,64 @@ end, { desc = 'Go to next diagnostic message' })
 
 vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float, { desc = 'Open floating diagnostic message' })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostics list' })
+
+
+
+
+-- ==========================================
+-- VS CODE STYLE KEYMAPS
+-- ==========================================
+
+-- Ctrl + D: Duplicate line / selected lines
+vim.keymap.set("n", "<C-d>", "yyp", {
+  desc = "Duplicate line",
+})
+
+vim.keymap.set("i", "<C-d>", "<Esc>yypgi", {
+  desc = "Duplicate line",
+})
+
+vim.keymap.set("v", "<C-d>", "y'>p", {
+  desc = "Duplicate selected lines",
+})
+
+-- d: Delete selected text in Visual mode
+vim.keymap.set("v", "d", '"_d', {
+  desc = "Delete selected text",
+})
+
+vim.keymap.set("x", "d", '"_d', {
+  desc = "Delete selected text",
+})
+
+-- Alt + Up: Move line / selected lines up
+vim.keymap.set("n", "<M-Up>", ":move .-2<CR>==", {
+  desc = "Move line up",
+  silent = true,
+})
+
+vim.keymap.set("i", "<M-Up>", "<Esc>:move .-2<CR>==gi", {
+  desc = "Move line up",
+})
+
+vim.keymap.set("v", "<M-Up>", ":move '<-2<CR>gv=gv", {
+  desc = "Move selected lines up",
+  silent = true,
+})
+
+-- Alt + Down: Move line / selected lines down
+vim.keymap.set("n", "<M-Down>", ":move .+1<CR>==", {
+  desc = "Move line down",
+  silent = true,
+})
+
+vim.keymap.set("i", "<M-Down>", "<Esc>:move .+1<CR>==gi", {
+  desc = "Move line down",
+})
+
+vim.keymap.set("v", "<M-Down>", ":move '>+1<CR>gv=gv", {
+  desc = "Move selected lines down",
+  silent = true,
+})
+
+-- ========================================================================
