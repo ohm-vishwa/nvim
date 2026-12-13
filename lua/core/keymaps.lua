@@ -8,19 +8,24 @@ vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 -- For conciseness
 local opts = { noremap = true, silent = true }
 
+
+
+
 -- save file
---vim.keymap.set('n', '<C-s>', '<cmd> w <CR>', opts)
-vim.keymap.set(
-  { "n", "i", "v", "x", "s", "o", "c", "t" },
-  "<C-s>",
-  function()
-    vim.cmd("write")
-    vim.notify("File saved!", vim.log.levels.INFO)
-  end,
-  {
-    desc = "Save File",
-  }
-)
+local o = { silent = true }
+local save = "<cmd>w<CR>"
+
+-- Normal: save, stay in normal mode
+vim.keymap.set("n", "<C-s>", save, vim.tbl_extend("force", o, { desc = "Save" }))
+
+-- Insert, visual, select, operator-pending: leave the mode, then save
+vim.keymap.set({ "i", "x", "s", "o" }, "<C-s>", "<Esc>" .. save, vim.tbl_extend("force", o, { desc = "Save and go to normal mode" }))
+
+-- Command-line: cancel the command (<C-c>), then save
+vim.keymap.set("c", "<C-s>", "<C-c>" .. save, vim.tbl_extend("force", o, { desc = "Save and go to normal mode" }))
+
+
+
 
 -- save file without auto-formatting
 vim.keymap.set('n', '<leader>sn', '<cmd>noautocmd w <CR>', opts)
